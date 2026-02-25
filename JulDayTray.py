@@ -23,16 +23,15 @@ def day_of_year():
 def draw_digit(draw, x, y, digit, color):
     seg = SEGMENTS.get(digit, "")
 
-    # Each digit fits in 4x7 pixels
-    # Coordinates relative to (x, y)
+    # Taller layout (4x11 pixels per digit)
     coords = {
         "A": [(x+1, y), (x+2, y)],
-        "B": [(x+3, y+1), (x+3, y+2)],
-        "C": [(x+3, y+4), (x+3, y+5)],
-        "D": [(x+1, y+6), (x+2, y+6)],
-        "E": [(x, y+4), (x, y+5)],
-        "F": [(x, y+1), (x, y+2)],
-        "G": [(x+1, y+3), (x+2, y+3)],
+        "B": [(x+3, y+1+i) for i in range(4)],
+        "C": [(x+3, y+6+i) for i in range(4)],
+        "D": [(x+1, y+10), (x+2, y+10)],
+        "E": [(x, y+6+i) for i in range(4)],
+        "F": [(x, y+1+i) for i in range(4)],
+        "G": [(x+1, y+5), (x+2, y+5)],
     }
 
     for s in seg:
@@ -45,10 +44,11 @@ def create_icon(text):
 
     digit_width = 4
     spacing = 1
-    total_width = len(text) * digit_width + (len(text) - 1) * spacing
+    digit_height = 11
 
+    total_width = len(text) * digit_width + (len(text) - 1) * spacing
     start_x = (16 - total_width) // 2
-    start_y = (16 - 7) // 2
+    start_y = (16 - digit_height) // 2
 
     for i, digit in enumerate(text):
         x = start_x + i * (digit_width + spacing)
